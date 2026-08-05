@@ -100,9 +100,9 @@ export function weekdayNameForDate(dateIso: string): string {
  * Next.js's basePath does NOT get automatically prepended to manual
  * fetch("/api/...") calls (only built-in navigation like <Link> gets that).
  * Every client-side fetch to our own API routes should go through this
- * helper so it keeps working under the /os basePath.
+ * helper so it keeps working under an optional basePath.
  */
 export function apiPath(path: string): string {
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/os";
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return `${base}${path}`;
 }
