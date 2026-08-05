@@ -201,15 +201,25 @@ full path, code's already written:
    → type **Desktop app** → copy the Client ID + Client Secret
 
 **2. Get a refresh token (one-time, run locally — never on a server)**
+
+Option A: set the values in `.env.local` first, then run the helper script:
 ```bash
-export GOOGLE_CLIENT_ID=your_client_id
-export GOOGLE_CLIENT_SECRET=your_client_secret
+GOOGLE_CLIENT_ID=your_client_id
+GOOGLE_CLIENT_SECRET=your_client_secret
 node scripts/get-google-refresh-token.js
 ```
-Opens a URL → sign in → paste the code back into the terminal → it prints
-`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REFRESH_TOKEN` — copy
-all three into `.env.local`. The refresh token doesn't expire until you
-revoke it in your Google Account's connected-apps settings.
+
+Option B: on Windows PowerShell, set the vars in the current shell and run:
+```powershell
+$env:GOOGLE_CLIENT_ID = "your_client_id"
+$env:GOOGLE_CLIENT_SECRET = "your_client_secret"
+node scripts/get-google-refresh-token.js
+```
+
+The script opens a URL, you sign in, and it prints:
+`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN`.
+Copy all three values into `.env.local`. The refresh token does not expire
+until you revoke it in your Google Account's connected-apps settings.
 
 **3. Test it**
 ```bash
